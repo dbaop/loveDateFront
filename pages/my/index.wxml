@@ -60,6 +60,13 @@
 
   <t-cell-group theme="card">
     <t-cell
+      title="申请成为技师"
+      url="/pages/therapist/apply"
+      leftIcon="user"
+      hover
+      arrow
+    />
+    <t-cell
       wx:for="{{settingList}}"
       wx:for-item="item"
       wx:key="type"

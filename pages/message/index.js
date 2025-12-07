@@ -79,13 +79,37 @@ Page({
       getMessageList().then(res => {
         if (res.statusCode === 200) {
           // 转换数据结构以适配前端
-          const messageList = res.data.map(item => ({
-            userId: item.other_user_id, // 假设后端返回的是对方用户ID
-            orderId: item.order_id,
-            name: item.other_user_name,
-            avatar: item.other_user_avatar || '/static/chat/default-avatar.png',
-            messages: item.messages
-          }));
+          let messageList = [];
+          // 检查res.data是否为数组
+          if (Array.isArray(res.data)) {
+            messageList = res.data.map(item => ({
+              userId: item.other_user_id, // 假设后端返回的是对方用户ID
+              orderId: item.order_id,
+              name: item.other_user_name,
+              avatar: item.other_user_avatar || '/static/chat/default-avatar.png',
+              messages: item.messages
+            }));
+          } else if (res.data && res.data.items) {
+            // 如果后端返回的是分页结构
+            messageList = res.data.items.map(item => ({
+              userId: item.other_user_id,
+              orderId: item.order_id,
+              name: item.other_user_name,
+              avatar: item.other_user_avatar || '/static/chat/default-avatar.png',
+              messages: item.messages
+            }));
+          } else if (res.data && Array.isArray(res.data.data)) {
+            // 如果后端返回的格式是 {code: 200, data: Array, message: "..."}
+            messageList = res.data.data.map(item => ({
+              userId: item.userId || item.other_user_id,
+              orderId: item.orderId || item.order_id,
+              name: item.name || item.other_user_name,
+              avatar: (item.avatar || item.other_user_avatar) || '/static/chat/default-avatar.png',
+              messages: item.messages
+            }));
+          } else {
+            console.error('获取消息列表失败：数据格式错误', res.data);
+          }
           this.setData({ messageList, loading: false });
         }
       }).catch(err => {
@@ -129,7 +153,7 @@ Page({
   /** 打开对话页 */
   toChat(event) {
     const { userId, orderId } = event.currentTarget.dataset;
-    wx.navigateTo({ url: `/pages/chat/index?orderId=${orderId}` }).then(({ eventChannel }) => {
+    wx.navigateTo({ url: `/pages/chat/index?orderId=${orderId}&userId=${userId}` }).then(({ eventChannel }) => {
       currentUser = { userId, orderId, eventChannel };
       const { user } = this.getUserById(userId);
       eventChannel.emit('update', user);
@@ -140,7 +164,7 @@ Page({
   /** 将用户的所有消息标记为已读 */
   setMessagesRead(orderId) {
     // 找到对应的用户消息
-    const { user } = this.getUserByOrderId(orderId) || this.getUserById(userId);
+    const { user } = this.getUserByOrderId(orderId);
     
     if (user) {
       user.messages.forEach((message) => {

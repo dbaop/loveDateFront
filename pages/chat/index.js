@@ -23,8 +23,8 @@ Page({
 
   /** 生命周期函数--监听页面加载 */
   onLoad(options) {
-    const { orderId } = options;
-    this.setData({ orderId });
+    const { orderId, userId } = options;
+    this.setData({ orderId, userId });
     
     // 监听消息列表页面传递的数据
     this.getOpenerEventChannel().on('update', this.update);
@@ -101,16 +101,29 @@ Page({
     
     getChatHistory(orderId, page).then(res => {
       if (res.statusCode === 200) {
-        const { messages, pagination } = res.data;
+        const { data } = res;
+        // 检查返回数据结构，兼容不同格式
+        let messages, pagination;
+        
+        // 处理后端返回 {code: 200, data: Array, message: "..."} 的格式
+        if (data && Array.isArray(data.data)) {
+          messages = data.data;
+          pagination = data.pagination || { current_page: page, total_pages: page };
+        } else {
+          // 原有数据结构处理
+          messages = data.messages || data;
+          pagination = data.pagination || { current_page: page, total_pages: page };
+        }
+        
         let newMessages = [];
         
         if (refresh) {
           // 刷新模式，替换所有消息
-          newMessages = messages;
+          newMessages = Array.isArray(messages) ? messages : [];
           this.setData({ page: 1 });
         } else {
           // 加载更多模式，追加到现有消息
-          newMessages = [...this.data.messages, ...messages];
+          newMessages = [...this.data.messages, ...(Array.isArray(messages) ? messages : [])];
           this.setData({ page });
         }
         
@@ -157,7 +170,7 @@ Page({
 
   /** 发送消息 */
   sendMessage() {
-    const { orderId, messages, input: content } = this.data;
+    const { orderId, messages, input: content, userId } = this.data;
     if (!content) return;
     
     // 创建临时消息对象
@@ -179,7 +192,7 @@ Page({
     wx.nextTick(this.scrollToBottom);
     
     // 使用真实API发送消息
-    sendMessage(orderId, content).then(res => {
+    sendMessage(orderId, content, userId, 'therapist').then(res => {
       if (res.statusCode === 200) {
         // 消息发送成功，可以更新消息状态
         const { message } = res.data;

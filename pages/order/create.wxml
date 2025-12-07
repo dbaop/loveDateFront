@@ -38,15 +38,16 @@
         data-therapist-name="{{item.name}}"
       >
         <view class="therapist-content">
-          <image class="therapist-avatar" src="{{item.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
-          <view class="therapist-info">
-            <view class="therapist-name">{{item.name}}</view>
-            <view class="therapist-age">年龄：{{item.age}}</view>
-            <view class="therapist-rating">评分：{{item.rating || 5.0}}⭐</view>
-            <view class="therapist-specialty">专长：{{item.specialty}}</view>
-            <view class="therapist-experience">从业{{item.experience_years}}年</view>
+            <image class="therapist-avatar" src="{{item.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
+            <view class="therapist-info">
+              <view class="therapist-name">{{item.name}}</view>
+              <view class="therapist-age">年龄：{{item.age}}</view>
+              <view class="therapist-gender">性别：{{item.gender === 'male' ? '男' : '女'}}</view>
+              <view class="therapist-rating">评分：{{item.rating || 5.0}}⭐</view>
+              <view class="therapist-specialty">专长：{{item.specialty}}</view>
+              <view class="therapist-experience">从业{{item.experience_years}}年</view>
+            </view>
           </view>
-        </view>
       </view>
     </view>
   </view>

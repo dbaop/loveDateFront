@@ -1,5 +1,5 @@
 {
-  "pages": ["pages/home/index", "pages/message/index", "pages/my/index", "pages/therapist/detail", "pages/order/create"],
+  "pages": ["pages/home/index", "pages/message/index", "pages/my/index", "pages/therapist/detail", "pages/therapist/apply", "pages/order/create"],
   "usingComponents": {
     "t-toast": "tdesign-miniprogram/toast/toast",
     "t-loading": "tdesign-miniprogram/loading/loading",

@@ -8,6 +8,7 @@
         <view class="therapist-name">{{therapistInfo.name}}</view>
         <view class="therapist-meta">
           <view class="therapist-age">年龄：{{therapistInfo.age}}</view>
+          <view class="therapist-gender">性别：{{therapistInfo.gender === 'male' ? '男' : '女'}}</view>
           <view class="therapist-rating">评分：{{therapistInfo.rating || 5.0}}⭐</view>
           <view class="therapist-experience">从业{{therapistInfo.experience_years}}年</view>
         </view>

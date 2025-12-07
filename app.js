@@ -29,7 +29,8 @@ App({
     });
 
     this.getUnreadNum();
-    this.connect();
+    // 暂时注释WebSocket连接，使用HTTP API进行消息通信
+    // this.connect();
   },
   globalData: {
     userInfo: null,
@@ -42,49 +43,8 @@ App({
 
   /** 初始化WebSocket */
   connect() {
-    // 使用真实的WebSocket连接
-    const socketUrl = config.baseUrl.replace('http', 'ws') + '/ws';
-    const socket = wx.connectSocket({
-      url: socketUrl,
-      header: {
-        'content-type': 'application/json',
-      },
-      protocols: ['protocol1'],
-      method: 'GET'
-    });
-
-    // 获取token，有就丢进请求头
-    const tokenString = wx.getStorageSync('access_token');
-    if (tokenString) {
-      socket.onOpen(() => {
-        socket.send({
-          data: JSON.stringify({
-            type: 'auth',
-            token: tokenString
-          })
-        });
-      });
-    }
-
-    socket.onMessage((res) => {
-      const data = JSON.parse(res.data);
-      if (data.type === 'message' && !data.message.read) {
-        this.setUnreadNum(this.globalData.unreadNum + 1);
-        // 通知消息列表页面更新
-        this.eventBus.emit('new-message', data);
-      }
-    });
-
-    socket.onClose((res) => {
-      console.log('WebSocket连接已关闭', res);
-      // 可以在这里添加重连逻辑
-    });
-
-    socket.onError((res) => {
-      console.error('WebSocket连接错误', res);
-    });
-
-    this.globalData.socket = socket;
+    // 暂时注释WebSocket连接，使用HTTP API进行消息通信
+    console.log('WebSocket功能已暂时禁用，使用HTTP API进行消息通信');
   },
 
   /** 获取未读消息数量 */

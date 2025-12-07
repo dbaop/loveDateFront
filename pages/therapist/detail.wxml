@@ -1,0 +1,65 @@
+<view class="detail-container">
+  <t-loading show="{{loading}}" />  
+  <view wx:if="{{!loading && therapistInfo}}" class="therapist-detail">
+    <!-- 技师基本信息 -->
+    <view class="therapist-header">
+      <image class="therapist-avatar" src="{{therapistInfo.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
+      <view class="therapist-basic">
+        <view class="therapist-name">{{therapistInfo.name}}</view>
+        <view class="therapist-meta">
+          <view class="therapist-age">年龄：{{therapistInfo.age}}</view>
+          <view class="therapist-rating">评分：{{therapistInfo.rating || 5.0}}⭐</view>
+          <view class="therapist-experience">从业{{therapistInfo.experience_years}}年</view>
+        </view>
+        <view class="therapist-specialty">专长：{{therapistInfo.specialty}}</view>
+        <view class="therapist-service-count">服务次数：{{therapistInfo.service_count || 0}}</view>
+      </view>
+    </view>
+    
+    <!-- 技师介绍 -->
+    <view class="therapist-intro">
+      <view class="section-title">个人介绍</view>
+      <view class="intro-content">{{therapistInfo.introduction || '暂无介绍'}}</view>
+    </view>
+    
+    <!-- 服务项目 -->
+    <view class="service-items">
+      <view class="section-title">服务项目</view>
+      <view class="service-list">
+        <view 
+          class="service-item" 
+          wx:for="{{therapistInfo.service_items}}" 
+          wx:key="id"
+          data-service-id="{{item.id}}"
+          bindtap="onBookService"
+        >
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-desc">{{item.description}}</view>
+          <view class="service-info">
+            <view class="service-duration">时长：{{item.duration}}分钟</view>
+            <view class="service-price">¥{{item.price}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 评价 -->
+    <view class="feedbacks">
+      <view class="section-title">客户评价</view>
+      <view class="feedback-list">
+        <view class="feedback-item" wx:for="{{therapistInfo.feedbacks}}" wx:key="id">
+          <view class="feedback-user">
+            <image class="user-avatar" src="{{item.user_info.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
+            <view class="user-name">{{item.user_info.username}}</view>
+          </view>
+          <view class="feedback-rating">评分：{{item.rating}}⭐</view>
+          <view class="feedback-content">{{item.content}}</view>
+          <view class="feedback-tags">
+            <view class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</view>
+          </view>
+          <view class="feedback-time">{{item.created_at}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

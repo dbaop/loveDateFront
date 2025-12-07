@@ -1,0 +1,251 @@
+@import '/variable.less';
+
+.create-order-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24rpx;
+}
+
+/* 技师选择样式 */
+.therapist-select {
+  margin-bottom: 24rpx;
+}
+
+.therapist-list {
+  padding: 0 24rpx 24rpx 24rpx;
+  background-color: @bg-color;
+}
+
+.therapist-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.therapist-content {
+  display: flex;
+  flex: 1;
+}
+
+.therapist-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.therapist-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.therapist-name {
+  font-size: @font-size-large;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.therapist-age,
+.therapist-rating,
+.therapist-specialty,
+.therapist-experience {
+  font-size: @font-size-small;
+  color: @text-color-secondary;
+  margin-bottom: 4rpx;
+}
+
+/* 服务选择样式 */
+.service-select {
+  margin-bottom: 24rpx;
+}
+
+.service-list {
+  padding: 0 24rpx 24rpx 24rpx;
+  background-color: @bg-color;
+}
+
+.service-item {
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-name {
+  font-size: @font-size-large;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+  color: @text-color-primary;
+}
+
+.service-description {
+  font-size: @font-size-small;
+  color: @text-color-secondary;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.service-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  font-size: @font-size-small;
+  color: @text-color-secondary;
+}
+
+.service-duration {
+  margin-right: 24rpx;
+}
+
+.service-price {
+  font-size: @font-size-large;
+  font-weight: bold;
+  color: @primary-color;
+}
+
+.booking-info,
+.contact-info,
+.notes {
+  padding: 24rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: @font-size-medium;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: @text-color-primary;
+}
+
+.service-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: @font-size-small;
+  color: @text-color-secondary;
+}
+
+.info-value {
+  font-size: @font-size-small;
+  color: @text-color-primary;
+}
+
+.price {
+  font-weight: bold;
+  color: @error-color;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  width: 150rpx;
+  font-size: @font-size-small;
+  color: @text-color-primary;
+}
+
+.form-value {
+  flex: 1;
+}
+
+.form-value input,
+.form-value textarea {
+  width: 100%;
+  font-size: @font-size-small;
+  color: @text-color-primary;
+  padding: 12rpx 0;
+}
+
+.form-value textarea {
+  min-height: 100rpx;
+  line-height: 1.5;
+}
+
+.form-value input::placeholder,
+.form-value textarea::placeholder {
+  color: @text-color-disabled;
+}
+
+.picker {
+  font-size: @font-size-small;
+  color: @text-color-primary;
+  padding: 12rpx 0;
+}
+
+.submit-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.total-price {
+  display: flex;
+  align-items: center;
+}
+
+.price-label {
+  font-size: @font-size-small;
+  color: @text-color-secondary;
+}
+
+.price-value {
+  font-size: @font-size-large;
+  font-weight: bold;
+  color: @error-color;
+}
+
+.submit-btn {
+  width: 200rpx;
+  height: 80rpx;
+  background-color: @primary-color;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: @font-size-medium;
+  line-height: 80rpx;
+  border: none;
+  box-shadow: none;
+}
+
+.submit-btn::after {
+  border: none;
+  box-shadow: none;
+}
+
+.submit-btn:disabled {
+  background-color: @disabled-color;
+}

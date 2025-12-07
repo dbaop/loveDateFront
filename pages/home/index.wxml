@@ -1,0 +1,70 @@
+<nav nav-type="search" />
+<view class="home-container">
+  <view class="home-content">
+    <t-tabs defaultValue="recommend" bind:change="onTabChange">
+      <t-tab-panel label="技师推荐" value="recommend">
+        <t-pull-down-refresh
+          value="{{enable}}"
+          bind:refresh="onRefresh"
+          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+        >
+          <view class="therapist-list">
+            <view 
+              class="therapist-item" 
+              wx:for="{{therapistList}}" 
+              wx:key="id"
+            >
+              <view class="therapist-content" data-therapist-id="{{item.id}}" bindtap="onTherapistClick">
+                <image class="therapist-avatar" src="{{item.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
+                <view class="therapist-info">
+                  <view class="therapist-name">{{item.name}}</view>
+                  <view class="therapist-age">年龄：{{item.age}}</view>
+                  <view class="therapist-rating">评分：{{item.rating || 5.0}}⭐</view>
+                  <view class="therapist-specialty">专长：{{item.specialty}}</view>
+                  <view class="therapist-experience">从业{{item.experience_years}}年</view>
+                </view>
+              </view>
+              <button 
+                class="book-button" 
+                data-therapist-id="{{item.id}}"
+                bindtap="onBookTherapist"
+              >
+                预定
+              </button>
+            </view>
+            <view wx:if="{{!hasMore && therapistList.length > 0}}" class="no-more">没有更多了</view>
+          </view>
+        </t-pull-down-refresh>
+      </t-tab-panel>
+      <t-tab-panel label="服务套餐" value="services">
+        <t-pull-down-refresh
+          value="{{enable}}"
+          bind:refresh="onRefresh"
+          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+        >
+          <view class="service-list">
+            <view 
+              class="service-item" 
+              wx:for="{{serviceList}}" 
+              wx:key="id"
+              data-service-id="{{item.id}}"
+              bindtap="onServiceClick"
+            >
+              <view class="service-info">
+                <view class="service-name">{{item.name}}</view>
+                <view class="service-description">{{item.description}}</view>
+                <view class="service-details">
+                  <text class="service-duration">时长：{{item.duration}}分钟</text>
+                  <text class="service-category">{{item.category}}</text>
+                </view>
+                <view class="service-price">¥{{item.price}}</view>
+              </view>
+            </view>
+            <view wx:if="{{serviceList.length === 0}}" class="no-data">暂无服务套餐</view>
+          </view>
+        </t-pull-down-refresh>
+      </t-tab-panel>
+    </t-tabs>
+  </view>
+</view>
+<t-message id="t-message" />

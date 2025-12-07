@@ -1,0 +1,170 @@
+<view class="create-order-container">
+  <t-loading show="{{loading}}" />
+  
+  <!-- 服务套餐选择 -->
+  <view wx:if="{{showServiceSelect}}" class="service-select">
+    <view class="section-title">选择服务套餐</view>
+    <view class="service-list">
+      <view 
+        class="service-item" 
+        wx:for="{{services}}" 
+        wx:key="id"
+        bindtap="selectService"
+        data-service-id="{{item.id}}"
+      >
+        <view class="service-info">
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-description">{{item.description}}</view>
+          <view class="service-details">
+            <text class="service-duration">时长：{{item.duration}}分钟</text>
+            <text class="service-category">{{item.category}}</text>
+          </view>
+          <view class="service-price">¥{{item.price}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 技师选择 -->
+  <view wx:if="{{showTherapistSelect}}" class="therapist-select">
+    <view class="section-title">选择技师</view>
+    <view class="therapist-list">
+      <view 
+        class="therapist-item" 
+        wx:for="{{therapists}}" 
+        wx:key="id"
+        bindtap="selectTherapist"
+        data-therapist-id="{{item.id}}"
+        data-therapist-name="{{item.name}}"
+      >
+        <view class="therapist-content">
+          <image class="therapist-avatar" src="{{item.avatar || '/static/avatar1.png'}}" mode="aspectFill"></image>
+          <view class="therapist-info">
+            <view class="therapist-name">{{item.name}}</view>
+            <view class="therapist-age">年龄：{{item.age}}</view>
+            <view class="therapist-rating">评分：{{item.rating || 5.0}}⭐</view>
+            <view class="therapist-specialty">专长：{{item.specialty}}</view>
+            <view class="therapist-experience">从业{{item.experience_years}}年</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 服务信息 -->
+  <view class="service-info" wx:if="{{serviceId}}">
+    <view class="section-title">服务信息</view>
+    <view class="service-details">
+      <view class="service-item">
+        <view class="service-label">服务名称：</view>
+        <view class="service-value">{{serviceName}}</view>
+      </view>
+      <view class="service-item">
+        <view class="service-label">服务价格：</view>
+        <view class="service-value">¥{{servicePrice}}</view>
+      </view>
+      <view class="service-item">
+        <view class="service-label">服务时长：</view>
+        <view class="service-value">{{serviceDuration}}分钟</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 技师信息 -->
+  <view class="therapist-info-section" wx:if="{{therapistId}}">
+    <view class="section-title">技师信息</view>
+    <view class="therapist-details">
+      <view class="therapist-item">
+        <view class="therapist-label">技师名称：</view>
+        <view class="therapist-value">{{therapistName}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 预约信息 -->
+  <view class="booking-info">
+    <view class="section-title">预约信息</view>
+    <view class="form-item">
+      <view class="form-label">预约日期</view>
+      <view class="form-value">
+        <picker mode="date" value="{{bookingDate}}" start="{{bookingDate}}" bindchange="onDateChange">
+          <view class="picker">{{bookingDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label">预约时间</view>
+      <view class="form-value">
+        <picker mode="time" value="{{bookingTime}}" bindchange="onTimeChange">
+          <view class="picker">{{bookingTime || '请选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 联系信息 -->
+  <view class="contact-info">
+    <view class="section-title">联系信息</view>
+    <view class="form-item">
+      <view class="form-label">联系人</view>
+      <view class="form-value">
+        <input 
+          type="text" 
+          placeholder="请输入联系人姓名" 
+          value="{{contactName}}"
+          data-field="contactName"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label">联系电话</view>
+      <view class="form-value">
+        <input 
+          type="number" 
+          placeholder="请输入联系电话" 
+          value="{{contactPhone}}"
+          data-field="contactPhone"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label">服务地址</view>
+      <view class="form-value">
+        <textarea 
+          placeholder="请输入详细服务地址" 
+          value="{{address}}"
+          data-field="address"
+          bindinput="onInput"
+          auto-height
+        />
+      </view>
+    </view>
+  </view>
+  
+  <!-- 备注 -->
+  <view class="notes">
+    <view class="section-title">备注</view>
+    <view class="form-item">
+      <textarea 
+        placeholder="请输入特殊要求（选填）" 
+        value="{{notes}}"
+        data-field="notes"
+        bindinput="onInput"
+        auto-height
+      />
+    </view>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <view class="total-price">
+      <view class="price-label">合计：</view>
+      <view class="price-value">¥{{servicePrice}}</view>
+    </view>
+    <button class="submit-btn" bindtap="onSubmitOrder" disabled="{{loading}}">
+      {{loading ? '提交中...' : '提交订单'}}
+    </button>
+  </view>
+</view>
